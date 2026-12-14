@@ -1,5 +1,5 @@
 
-const {test,expect} = require ('@playwright/test');
+import {test,expect} from '@playwright/test';
 
 test('verify dashboard', async ({ page }) => {
 
@@ -13,6 +13,17 @@ test('verify dashboard', async ({ page }) => {
     else{
         console.log('Dashboard page is not opened')
     }
+//-------------------------------------------
+    // const icons = page.locator('button:has(svg)');
+    // const count = await icons.count();
+    // console.log('Total icons = ', count);
+
+    // for (let i=0; i<3; i++){
+    //     const icon = icons.nth(i);
+    // }
+//---------------------------------------------
+
+// Select date range ?? (date picker)
 
     await page.getByPlaceholder('Search').fill('Account');                 // Searchbar
     await page.getByPlaceholder('Search').press('Enter');                  // presses enter 
@@ -38,6 +49,28 @@ test('verify dashboard', async ({ page }) => {
         await page.getByRole('combobox').selectOption(item_);
         await expect(page.getByRole('combobox')).toHaveValue(item_);
     }
+
+    //Pagination table  (inside view download pdf , export pdf buttons)
+
+    const nextButton = page.getByRole('button',{name:'Next'});
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     await page.getByRole('button',{name: 'Create User'}).click();       // clicks Create User button
     await expect(page.getByText('users',{exact:true})).toBeVisible();   // verify users page is visible 

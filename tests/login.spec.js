@@ -37,7 +37,6 @@ test('login test', async ({ page }) => {
 
 
 
-
 /* command is returning a promise ,
 Its mandatory to have await. 
 If we have await, its mandatory to have async
